@@ -96,89 +96,51 @@ bookingForm.querySelectorAll('[required]').forEach((field) => {
   });
 });
 
-bookingForm.addEventListener('submit', async (event) => {
-  event.preventDefault();
+bookingForm.addEventListener('submit', (event) => {
   const requiredFields = [...bookingForm.querySelectorAll('[required]')];
   const valid = requiredFields.map(validateField).every(Boolean);
   if (!valid) {
+    event.preventDefault();
     const firstInvalid = bookingForm.querySelector('.invalid');
     firstInvalid?.focus();
     firstInvalid?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
-  const submitButton = bookingForm.querySelector('[type="submit"]');
-  const originalButtonMarkup = submitButton.innerHTML;
-  const errorNotice = bookingForm.querySelector('.form-error');
-  const success = bookingForm.querySelector('.form-success');
   const payload = Object.fromEntries(new FormData(bookingForm).entries());
-  payload._subject = 'New Luna Café reservation request';
-
-  submitButton.disabled = true;
-  submitButton.textContent = 'Sending request…';
-  errorNotice.hidden = true;
-  success.hidden = true;
-
-  if (window.location.protocol === 'file:') {
-    errorNotice.hidden = false;
-    errorNotice.textContent = 'Open this site through a web server. In this folder, run “python -m http.server 8000”, then visit http://localhost:8000.';
-    submitButton.disabled = false;
-    submitButton.innerHTML = originalButtonMarkup;
-    return;
-  }
-
   try {
-    const response = await fetch('https://formsubmit.co/ajax/leechealxin1@gmail.com', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify(payload),
-    });
-    const responseText = await response.text();
-    let result;
-    try {
-      result = JSON.parse(responseText);
-    } catch {
-      throw new Error(`Email service returned an unreadable response (${response.status}).`);
-    }
-    const serviceMessage = String(result.message || '');
-    if (/needs activation/i.test(serviceMessage)) {
-      throw new Error('FormSubmit needs activation. Check leechealxin1@gmail.com for its “Activate Form” email and click the link.');
-    }
-    if (!response.ok || result.success === false || result.success === 'false') {
-      throw new Error(result.message || 'Reservation delivery failed.');
-    }
+    sessionStorage.setItem('lunaReservationSummary', JSON.stringify(payload));
+  } catch {
+    // FormSubmit still receives the request if browser storage is unavailable.
+  }
+});
 
+const reservationParams = new URLSearchParams(window.location.search);
+if (reservationParams.get('reservation') === 'sent') {
+  const success = bookingForm.querySelector('.form-success');
+  let payload = {};
+  try {
+    payload = JSON.parse(sessionStorage.getItem('lunaReservationSummary') || '{}');
+    sessionStorage.removeItem('lunaReservationSummary');
+  } catch {
+    // Show the generic success state even if browser storage is unavailable.
+  }
+  if (payload.date) {
     const readableDate = new Date(`${payload.date}T12:00:00`).toLocaleDateString('en-MY', {
       weekday: 'short',
       day: 'numeric',
       month: 'short',
       year: 'numeric',
     });
-    success.querySelector('[data-summary="name"]').textContent = payload.name;
-    success.querySelector('[data-summary="email"]').textContent = payload.email;
+    success.querySelector('[data-summary="name"]').textContent = payload.name || '';
+    success.querySelector('[data-summary="email"]').textContent = payload.email || '';
     success.querySelector('[data-summary="date"]').textContent = readableDate;
-    success.querySelector('[data-summary="time"]').textContent = payload.time;
-    success.querySelector('[data-summary="guests"]').textContent = payload.guests;
-    success.querySelector('[data-summary="phone"]').textContent = payload.phone;
-    success.hidden = false;
-    success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    bookingForm.reset();
-    dateField.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    updateReservationTimes();
-    bookingForm.querySelectorAll('.error').forEach((error) => { error.textContent = ''; });
-    bookingForm.querySelectorAll('.invalid').forEach((field) => {
-      field.classList.remove('invalid');
-      field.removeAttribute('aria-invalid');
-    });
-  } catch (error) {
-    errorNotice.hidden = false;
-    errorNotice.textContent = error.message
-      ? `We couldn’t send your request: ${error.message}`
-      : 'We couldn’t connect to the email service. Please check your connection and try again.';
-  } finally {
-    submitButton.disabled = false;
-    submitButton.innerHTML = originalButtonMarkup;
+    success.querySelector('[data-summary="time"]').textContent = payload.time || '';
+    success.querySelector('[data-summary="guests"]').textContent = payload.guests || '';
+    success.querySelector('[data-summary="phone"]').textContent = payload.phone || '';
+  } else {
+    success.querySelector('.reservation-summary').hidden = true;
   }
-});
+  success.hidden = false;
+  history.replaceState(null, '', `${window.location.pathname}#reservation`);
+  success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}

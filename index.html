@@ -422,7 +422,24 @@
           </a>
         </div>
 
-        <form class="booking-form" id="booking-form" novalidate>
+        <form
+          class="booking-form"
+          id="booking-form"
+          action="https://formsubmit.co/leechealxin1@gmail.com"
+          method="POST"
+          novalidate
+        >
+          <input type="hidden" name="_subject" value="New Luna Café reservation request" />
+          <input
+            type="hidden"
+            name="_autoresponse"
+            value="Thanks for your reservation request at Luna Café. This is a copy of the details you sent. Your table is not confirmed yet; our team will contact you to confirm."
+          />
+          <input
+            type="hidden"
+            name="_next"
+            value="https://xin0312.github.io/lunacafe/?reservation=sent#reservation"
+          />
           <div class="form-top">
             <span>YOUR TABLE, PLEASE</span>
             <span>★ &nbsp; REQUIRED FIELDS</span>
@@ -534,7 +551,7 @@
           </button>
 
           <p class="form-disclaimer">
-            Your details will be sent to leechealxin1@gmail.com through FormSubmit.
+            We’ll send your request to the café and a confirmation copy to your email.
           </p>
 
           <p class="form-error" role="alert" aria-live="assertive" hidden>
@@ -553,7 +570,7 @@
               <b>Your request is on its way.</b>
 
               <p>
-                Your reservation request has been sent. The café will contact you to confirm.
+                We’ll send a copy to your email. The café will contact you to confirm your table.
               </p>
 
               <dl class="reservation-summary">
@@ -687,6 +704,6 @@
     <luna-footer></luna-footer>
     <script src="header.js?v=3"></script>
     <script src="footer.js?v=3"></script>
-    <script src="script.js?v=4"></script>
+    <script src="script.js?v=5"></script>
   </body>
 </html>
