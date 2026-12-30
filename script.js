@@ -127,7 +127,7 @@ bookingForm.addEventListener('submit', async (event) => {
   }
 
   try {
-    const response = await fetch('https://formsubmit.co/ajax/hello@lunacafe.com', {
+    const response = await fetch('https://formsubmit.co/ajax/leechealxin1@gmail.com', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -144,7 +144,7 @@ bookingForm.addEventListener('submit', async (event) => {
     }
     const serviceMessage = String(result.message || '');
     if (/needs activation/i.test(serviceMessage)) {
-      throw new Error('FormSubmit needs activation. Check hello@lunacafe.com for its “Activate Form” email and click the link.');
+      throw new Error('FormSubmit needs activation. Check leechealxin1@gmail.com for its “Activate Form” email and click the link.');
     }
     if (!response.ok || result.success === false || result.success === 'false') {
       throw new Error(result.message || 'Reservation delivery failed.');

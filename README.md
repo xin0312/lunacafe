@@ -15,7 +15,7 @@ A responsive, single-page café website built with plain HTML, CSS, and JavaScri
 
 The address, phone number, email, and business hours match the details supplied for Luna Café. Menu prices are example amounts in RM, and the Instagram link still needs the café’s real profile URL.
 
-Reservation requests are sent to `hello@lunacafe.com` through FormSubmit. FormSubmit requires the café to click its one-time activation link before it forwards reservations. The form displays an error if delivery is not active. FormSubmit says it may retain submissions in its archive for 30 days; review its current [documentation](https://formsubmit.co/documentation) before launch.
+Reservation requests are sent to `leechealxin1@gmail.com` through FormSubmit. FormSubmit requires the recipient to click its one-time activation link before it forwards reservations. The form displays an error if delivery is not active. FormSubmit says it may retain submissions in its archive for 30 days; review its current [documentation](https://formsubmit.co/documentation) before launch.
 
 FormSubmit does not accept submissions when the page is opened directly as a `file://` URL. For local preview, start a web server from this folder and open its HTTP URL:
 
