@@ -65,6 +65,7 @@ updateReservationTimes();
 
 const messages = {
   name: 'Please enter your name (at least 2 characters).',
+  email: 'Please enter a valid email address.',
   phone: 'Enter a Malaysian phone number, for example +60 12-345 6789.',
   date: 'Please choose today or a future date.',
   time: 'Please choose a reservation time.',
@@ -76,6 +77,7 @@ function validateField(field) {
   let message = '';
   if (!field.value.trim()) message = messages[field.name] || 'This field is required.';
   else if (field.name === 'name' && field.value.trim().length < 2) message = messages.name;
+  else if (field.name === 'email' && field.validity.typeMismatch) message = messages.email;
   else if (field.name === 'phone' && !/^(?:60|0)\d{8,11}$/.test(field.value.replace(/\D/g, ''))) message = messages.phone;
   else if (field.name === 'date' && field.value < dateField.min) message = messages.date;
   field.classList.toggle('invalid', Boolean(message));
@@ -155,6 +157,7 @@ bookingForm.addEventListener('submit', async (event) => {
       year: 'numeric',
     });
     success.querySelector('[data-summary="name"]').textContent = payload.name;
+    success.querySelector('[data-summary="email"]').textContent = payload.email;
     success.querySelector('[data-summary="date"]').textContent = readableDate;
     success.querySelector('[data-summary="time"]').textContent = payload.time;
     success.querySelector('[data-summary="guests"]').textContent = payload.guests;

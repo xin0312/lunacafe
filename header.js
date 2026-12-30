@@ -4,7 +4,7 @@ class LunaHeader extends HTMLElement {
       <div class="announcement">
         <span>GOOD DAYS START HERE</span>
         <span class="announcement-dot">✳</span>
-        <span>OPEN DAILY · 8:00 AM — 6:00 PM</span>
+        <span>WEEKDAYS 9:00 AM — 9:00 PM · WEEKENDS 10:00 AM — 10:00 PM</span>
       </div>
       <header class="site-header">
         <a class="brand" href="#home" aria-label="Luna Café home">
