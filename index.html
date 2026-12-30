@@ -429,7 +429,7 @@
           </div>
 
           <div class="field-row">
-            <label>
+            <label for="reservation-name">
               Your name <em>*</em>
 
               <input
@@ -445,7 +445,7 @@
               <small class="error"></small>
             </label>
 
-            <label>
+            <label for="reservation-email">
               Email address <em>*</em>
 
               <input
@@ -462,7 +462,7 @@
           </div>
 
           <div class="field-row">
-            <label>
+            <label for="reservation-phone">
               Phone number <em>*</em>
 
               <input
@@ -480,7 +480,7 @@
           </div>
 
           <div class="field-row">
-            <label>
+            <label for="reservation-date">
               Date <em>*</em>
 
               <input type="date" name="date" id="reservation-date" required />
@@ -488,7 +488,7 @@
               <small class="error"></small>
             </label>
 
-            <label>
+            <label for="reservation-time">
               Time <em>*</em>
 
               <select name="time" id="reservation-time" required>
@@ -500,7 +500,7 @@
           </div>
 
           <div class="field-row">
-            <label class="full-field">
+            <label class="full-field" for="reservation-guests">
               Number of guests <em>*</em>
 
               <select name="guests" id="reservation-guests" required>
@@ -517,12 +517,13 @@
             </label>
           </div>
 
-          <label class="message-field">
+          <label class="message-field" for="reservation-notes">
             Anything we should know?
             <span>OPTIONAL</span>
 
             <textarea
               name="notes"
+              id="reservation-notes"
               rows="2"
               placeholder="A birthday, a high chair, a favorite corner…"
             ></textarea>
