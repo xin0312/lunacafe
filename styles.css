@@ -916,6 +916,14 @@ select:valid {
   padding-bottom: 94px;
 }
 
+.visit .section-kicker {
+  font-size: 11px;
+}
+
+.visit .section-kicker span {
+  font-size: 10px;
+}
+
 .visit-heading h2 {
   margin-top: 32px;
 }
@@ -934,26 +942,26 @@ select:valid {
 }
 
 .detail>span {
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: .14em;
   color: #847968;
 }
 
 .detail p {
-  font: 500 14px/1.8 var(--display);
+  font: 500 17px/1.8 var(--display);
   margin: 10px 0;
   color: #423b31;
 }
 
 .detail p b {
   font-family: var(--sans);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   float: right;
 }
 
 .detail>a {
-  font-size: 9px;
+  font-size: 11px;
   border-bottom: 1px solid #c6bcad;
   padding-bottom: 4px;
 }
@@ -965,7 +973,7 @@ select:valid {
   border-top: 1px solid #d2c8b9;
   padding-top: 17px;
   gap: 10px;
-  font: 500 15px var(--display);
+  font: 500 18px var(--display);
 }
 
 .instagram>span {
@@ -973,7 +981,7 @@ select:valid {
 }
 
 .instagram b {
-  font: 600 8px var(--sans);
+  font: 600 10px var(--sans);
   letter-spacing: .1em;
   margin-left: auto;
 }
@@ -1548,7 +1556,7 @@ select:valid {
   }
 
   .detail p {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .detail p b {
