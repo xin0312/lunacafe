@@ -192,7 +192,7 @@
 
             <div class="dish-title">
               <h3>Honey oat latte</h3>
-              <b>$5.50</b>
+              <b>RM 5.50</b>
             </div>
 
             <p>
@@ -212,7 +212,7 @@
 
             <div class="dish-title">
               <h3>Strawberry cloud matcha</h3>
-              <b>$6.00</b>
+              <b>RM 6.00</b>
             </div>
 
             <p>
@@ -232,7 +232,7 @@
 
             <div class="dish-title">
               <h3>Green garden toast</h3>
-              <b>$12.00</b>
+              <b>RM 12.00</b>
             </div>
 
             <p>
@@ -252,7 +252,7 @@
 
             <div class="dish-title">
               <h3>Butter croissant</h3>
-              <b>$4.50</b>
+              <b>RM 4.50</b>
             </div>
 
             <p>
@@ -272,7 +272,7 @@
 
             <div class="dish-title">
               <h3>Classic cappuccino</h3>
-              <b>$4.75</b>
+              <b>RM 4.75</b>
             </div>
 
             <p>
@@ -292,7 +292,7 @@
 
             <div class="dish-title">
               <h3>Sunday berry stack</h3>
-              <b>$14.00</b>
+              <b>RM 14.00</b>
             </div>
 
             <p>
@@ -312,7 +312,7 @@
 
             <div class="dish-title">
               <h3>House-spiced chai</h3>
-              <b>$5.25</b>
+              <b>RM 5.25</b>
             </div>
 
             <p>
@@ -332,7 +332,7 @@
 
             <div class="dish-title">
               <h3>Olive oil tea cake</h3>
-              <b>$6.50</b>
+              <b>RM 6.50</b>
             </div>
 
             <p>
@@ -417,7 +417,9 @@
             </p>
           </div>
 
-          <span class="text-link">+60 12-XXX XXXX</span>
+          <a href="tel:+60123456789" class="text-link">
+            +60 12-345 6789 <span>↗</span>
+          </a>
         </div>
 
         <form class="booking-form" id="booking-form" novalidate>
@@ -472,16 +474,6 @@
 
               <select name="time" required>
                 <option value="">Choose a time</option>
-                <option>8:00 AM</option>
-                <option>9:00 AM</option>
-                <option>10:00 AM</option>
-                <option>11:00 AM</option>
-                <option>12:00 PM</option>
-                <option>1:00 PM</option>
-                <option>2:00 PM</option>
-                <option>3:00 PM</option>
-                <option>4:00 PM</option>
-                <option>5:00 PM</option>
               </select>
 
               <small class="error"></small>
@@ -522,7 +514,7 @@
           </button>
 
           <p class="form-disclaimer">
-            Your details will be sent to Luna Café through FormSubmit for reservation follow-up.
+            Your details will be sent to hello@lunacafe.com through FormSubmit.
           </p>
 
           <p class="form-error" role="alert" aria-live="assertive" hidden>
@@ -541,9 +533,16 @@
               <b>Your request is on its way.</b>
 
               <p>
-                Thanks for choosing Luna.
-                We’ll reach out shortly to confirm your table.
+                Your reservation request has been sent. The café will contact you to confirm.
               </p>
+
+              <dl class="reservation-summary">
+                <div><dt>Name</dt><dd data-summary="name"></dd></div>
+                <div><dt>Date</dt><dd data-summary="date"></dd></div>
+                <div><dt>Time</dt><dd data-summary="time"></dd></div>
+                <div><dt>Guests</dt><dd data-summary="guests"></dd></div>
+                <div><dt>Phone</dt><dd data-summary="phone"></dd></div>
+              </dl>
             </div>
           </div>
         </form>
@@ -568,12 +567,12 @@
               <span>COME FIND US</span>
 
               <p>
-                28 Willow Lane<br />
-                Brooklyn, NY 11211
+                Lot 12, Jalan Telawi 3<br />
+                Bangsar, 59100 Kuala Lumpur, Malaysia
               </p>
 
               <a
-                href="https://maps.google.com/?q=28+Willow+Lane+Brooklyn+NY+11211"
+                href="https://maps.google.com/?q=Lot+12%2C+Jalan+Telawi+3%2C+Bangsar%2C+59100+Kuala+Lumpur%2C+Malaysia"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -585,8 +584,8 @@
               <span>WHEN WE’RE HERE</span>
 
               <p>
-                Monday — Friday <b>8 am — 6 pm</b><br />
-                Saturday — Sunday <b>9 am — 5 pm</b>
+                Monday — Friday <b>9:00 AM — 9:00 PM</b><br />
+                Saturday — Sunday <b>10:00 AM — 10:00 PM</b>
               </p>
             </div>
 
@@ -594,7 +593,7 @@
               <span>SAY HELLO</span>
 
               <p>
-                <span>+60 12-XXX XXXX</span><br />
+                <a href="tel:+60123456789">+60 12-345 6789</a><br />
                 <a href="mailto:hello@lunacafe.com">
                   hello@lunacafe.com
                 </a>
@@ -613,32 +612,42 @@
             </a>
           </div>
 
-          <a
-            class="map-card"
-            href="https://maps.google.com/?q=28+Willow+Lane+Brooklyn+NY+11211"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Open Luna Café location in Google Maps"
-          >
-            <div class="map-grid"></div>
-            <div class="map-block block-a"></div>
-            <div class="map-block block-b"></div>
-            <div class="map-block block-c"></div>
-            <div class="map-block block-d"></div>
+          <div class="map-card">
+            <iframe
+              title="Google Maps location for Luna Café in Bangsar, Kuala Lumpur"
+              src="https://maps.google.com/maps?q=Lot%2012%2C%20Jalan%20Telawi%203%2C%20Bangsar%2C%2059100%20Kuala%20Lumpur%2C%20Malaysia&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+            <a class="map-go" href="https://maps.google.com/?q=Lot+12%2C+Jalan+Telawi+3%2C+Bangsar%2C+59100+Kuala+Lumpur%2C+Malaysia" target="_blank" rel="noreferrer">OPEN IN MAPS ↗</a>
+          </div>
+        </div>
+      </section>
 
-            <div class="map-street street-a"></div>
-            <div class="map-street street-b"></div>
-            <div class="map-street street-c"></div>
-
-            <span class="map-label">WILLOW LANE</span>
-
-            <span class="map-pin">
-              <i>✳</i>
-              <b>LUNA CAFÉ</b>
-            </span>
-
-            <span class="map-go">OPEN IN MAPS ↗</span>
-          </a>
+      <section class="faq section-pad" id="faq">
+        <div class="section-kicker">GOOD TO KNOW <span>BEFORE YOU DROP BY</span></div>
+        <div class="faq-heading">
+          <h2>A few little <em>answers.</em></h2>
+          <p>Everything you need for an easy visit to Luna.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>What are your opening hours?<span>+</span></summary>
+            <p>Monday to Friday, 9:00 AM–9:00 PM. Saturday and Sunday, 10:00 AM–10:00 PM.</p>
+          </details>
+          <details>
+            <summary>Do you accept walk-ins?<span>+</span></summary>
+            <p>Yes, walk-ins are welcome. Reservations are recommended if you’d like us to save a table.</p>
+          </details>
+          <details>
+            <summary>Where can I park?<span>+</span></summary>
+            <p>Parking availability varies around Bangsar. Please check nearby parking listings and local signs when you arrive.</p>
+          </details>
+          <details>
+            <summary>Where are you located?<span>+</span></summary>
+            <p>Lot 12, Jalan Telawi 3, Bangsar, 59100 Kuala Lumpur, Malaysia. Open the map above for directions.</p>
+          </details>
         </div>
       </section>
 

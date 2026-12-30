@@ -38,7 +38,30 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 
 const bookingForm = document.querySelector('#booking-form');
 const dateField = bookingForm.elements.date;
+const timeField = bookingForm.elements.time;
 dateField.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+function updateReservationTimes() {
+  const previousTime = timeField.value;
+  const selectedDate = dateField.value ? new Date(`${dateField.value}T12:00:00`) : null;
+  const weekend = selectedDate && (selectedDate.getDay() === 0 || selectedDate.getDay() === 6);
+  const openingHour = weekend ? 10 : 9;
+  const lastReservationHour = weekend ? 21 : 20;
+
+  timeField.replaceChildren(new Option('Choose a time', ''));
+  for (let hour = openingHour; hour <= lastReservationHour; hour += 1) {
+    const hour12 = hour % 12 || 12;
+    const period = hour < 12 ? 'AM' : 'PM';
+    const label = `${hour12}:00 ${period}`;
+    timeField.add(new Option(label, label));
+  }
+  if ([...timeField.options].some((option) => option.value === previousTime)) {
+    timeField.value = previousTime;
+  }
+}
+
+dateField.addEventListener('change', updateReservationTimes);
+updateReservationTimes();
 
 const messages = {
   name: 'Please enter your name (at least 2 characters).',
@@ -102,7 +125,7 @@ bookingForm.addEventListener('submit', async (event) => {
   }
 
   try {
-    const response = await fetch('https://formsubmit.co/ajax/leechealxin1@gmail.com', {
+    const response = await fetch('https://formsubmit.co/ajax/hello@lunacafe.com', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -117,14 +140,30 @@ bookingForm.addEventListener('submit', async (event) => {
     } catch {
       throw new Error(`Email service returned an unreadable response (${response.status}).`);
     }
+    const serviceMessage = String(result.message || '');
+    if (/needs activation/i.test(serviceMessage)) {
+      throw new Error('FormSubmit needs activation. Check hello@lunacafe.com for its “Activate Form” email and click the link.');
+    }
     if (!response.ok || result.success === false || result.success === 'false') {
       throw new Error(result.message || 'Reservation delivery failed.');
     }
 
+    const readableDate = new Date(`${payload.date}T12:00:00`).toLocaleDateString('en-MY', {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+    success.querySelector('[data-summary="name"]').textContent = payload.name;
+    success.querySelector('[data-summary="date"]').textContent = readableDate;
+    success.querySelector('[data-summary="time"]').textContent = payload.time;
+    success.querySelector('[data-summary="guests"]').textContent = payload.guests;
+    success.querySelector('[data-summary="phone"]').textContent = payload.phone;
     success.hidden = false;
     success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     bookingForm.reset();
     dateField.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    updateReservationTimes();
     bookingForm.querySelectorAll('.error').forEach((error) => { error.textContent = ''; });
     bookingForm.querySelectorAll('.invalid').forEach((field) => {
       field.classList.remove('invalid');

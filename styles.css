@@ -910,6 +910,28 @@ select:valid {
   margin: 7px 0 0;
 }
 
+.reservation-summary {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 11px 18px;
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(57,67,45,.2);
+}
+
+.reservation-summary dt {
+  color: #6e775d;
+  font-size: 8px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.reservation-summary dd {
+  margin: 4px 0 0;
+  color: #303629;
+  font-size: 11px;
+}
+
 .visit {
   background: #e9e2d6;
   padding-top: 88px;
@@ -992,6 +1014,14 @@ select:valid {
   overflow: hidden;
   background: #d8d5c8;
   display: block;
+}
+
+.map-card iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 .map-grid {
@@ -1114,6 +1144,78 @@ select:valid {
   font-size: 8px;
   letter-spacing: .12em;
   padding: 11px;
+  z-index: 1;
+}
+
+.faq {
+  padding-top: 90px;
+  padding-bottom: 95px;
+}
+
+.faq-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 34px;
+}
+
+.faq-heading h2 {
+  font: 500 clamp(36px,4.4vw,56px)/1.1 var(--display);
+  letter-spacing: -.04em;
+  margin: 0;
+}
+
+.faq-heading h2 em {
+  color: #908169;
+}
+
+.faq-heading p {
+  color: #786f62;
+  font: italic 14px/1.6 var(--display);
+  margin: 0 0 5px;
+}
+
+.faq-list {
+  margin-top: 34px;
+  border-top: 1px solid var(--line);
+}
+
+.faq-list details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 19px 0;
+  cursor: pointer;
+  list-style: none;
+  font: 500 16px var(--display);
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary span {
+  color: #8b7758;
+  font: 400 20px var(--sans);
+  transition: transform .2s;
+}
+
+.faq-list details[open] summary span {
+  transform: rotate(45deg);
+}
+
+.faq-list details p {
+  max-width: 680px;
+  color: #786f62;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: -4px 34px 18px 0;
 }
 
 .closing {
@@ -1562,11 +1664,38 @@ select:valid {
   .detail p b {
     display: inline-block;
     margin-left: 4px;
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .map-card {
     min-height: 260px;
+  }
+
+  .faq {
+    padding-top: 64px;
+    padding-bottom: 68px;
+  }
+
+  .faq-heading {
+    display: block;
+    margin-top: 26px;
+  }
+
+  .faq-heading h2 {
+    font-size: 40px;
+  }
+
+  .faq-heading p {
+    margin-top: 13px;
+  }
+
+  .faq-list {
+    margin-top: 24px;
+  }
+
+  .faq-list summary {
+    font-size: 15px;
+    padding: 16px 0;
   }
 
   .closing {
