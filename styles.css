@@ -758,7 +758,7 @@ button,input,select,textarea {
 .form-top {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: .13em;
   color: #817667;
   border-bottom: 1px solid #d5cdbf;
@@ -767,7 +767,7 @@ button,input,select,textarea {
 }
 
 .form-top span+span {
-  font-size: 9px;
+  font-size: 10px;
   color: #9a9082;
 }
 
@@ -780,7 +780,7 @@ button,input,select,textarea {
 
 label {
   display: block;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: #50483d;
 }
@@ -800,7 +800,7 @@ input,select,textarea {
   border-bottom: 1px solid #cfc6b8;
   border-radius: 0;
   color: var(--ink);
-  font-size: 14px;
+  font-size: 16px;
   outline: none;
   transition: border .2s;
 }
@@ -831,7 +831,7 @@ select:valid {
 
 .message-field>span {
   float: right;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: .1em;
   font-weight: 400;
   color: #9a9082;
@@ -844,7 +844,7 @@ select:valid {
 
 .error {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   color: #a53c32;
   font-weight: 400;
   min-height: 12px;
@@ -861,7 +861,7 @@ select:valid {
   width: 100%;
   margin-top: 18px;
   text-align: left;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .button-dark:hover {
@@ -869,13 +869,13 @@ select:valid {
 }
 
 .form-disclaimer {
-  font-size: 10px;
+  font-size: 12px;
   color: #93897c;
   margin: 10px 0 0;
 }
 
 .form-error {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
   color: #a53c32;
   margin: 10px 0 0;
@@ -905,7 +905,7 @@ select:valid {
 }
 
 .form-success p {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.7;
   margin: 7px 0 0;
 }
@@ -1521,11 +1521,11 @@ select:valid {
   }
 
   .form-top {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .form-top span+span {
-    font-size: 8px;
+    font-size: 9px;
   }
 
   .visit {
